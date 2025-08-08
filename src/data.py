@@ -1,9 +1,12 @@
-def existed_user():
-    email = "test1000500@gmail.com"
-    password = '100500'
-    return email, password
+class Urls:
+    BASE = 'https://qa-desk.stand.praktikum-services.ru/'
+    LOGIN = f"{BASE}login"
+    PROFILE = f"{BASE}profile"
 
-def local_photo():
-    photo = '/Users/Boubalezi/Desktop/Files/Wallpaper/wallpaper-nottoday-scaled.jpg'
-    return photo
+class UserData:
+    EMAIL = 'test1000500@gmail.com'
+    PASSWORD = "100500"
+    PHOTO = '/Users/Boubalezi/Desktop/Files/Wallpaper/wallpaper-nottoday-scaled.jpg'
+
+
 

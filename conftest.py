@@ -1,15 +1,15 @@
 import pytest
-import random
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions
 from src.locators import MainPageLocators, AuthLocators
+from src.data import Urls
 
 
 @pytest.fixture()
 def driver():
     driver = webdriver.Chrome()
-    driver.get("https://qa-desk.stand.praktikum-services.ru/")
+    driver.get(Urls.BASE)
     yield driver
     driver.quit()
 
@@ -27,22 +27,3 @@ def registration_form(driver):
         expected_conditions.visibility_of_element_located(AuthLocators.EMAIL_FIELD)
     )
     return driver
-
-
-@pytest.fixture
-def valid_email():
-    email = f"user{random.randint(100000, 999999)}@example.com"
-    return email
-
-
-@pytest.fixture
-def invalid_email():
-    email = f"user{random.randint(100000, 999999)}@example"
-    return email
-
-
-@pytest.fixture
-def password():
-    password = str(random.randint(100000, 999999))
-    return password
-
